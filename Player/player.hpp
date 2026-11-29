@@ -31,6 +31,7 @@ class Player{
 
   private:
     Vector2   lookRotation;
+    Vector3   front;
     Texture   phone;
     Rectangle phone_canvas;
     Model     gun;

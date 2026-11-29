@@ -1,7 +1,5 @@
 #include "player.hpp"
 
-Vector3 plane = (Vector3){1.0f, 0.0f, 1.0f};
-
 Player::Player(Vector3 base_position, float base_sensibility, float base_fov){
   position = base_position;
   sensibility = base_sensibility;
@@ -29,10 +27,11 @@ void Player::Update(float deltaTime){
   if (IsKeyDown(KEY_A)) input_side -= 1.0f;
   if (IsKeyDown(KEY_D)) input_side += 1.0f;
 
-  right = Vector3CrossProduct(forward, (Vector3){0.0f, 1.0f, 0.0f});
+  right = Vector3Normalize(Vector3CrossProduct(forward, (Vector3){0.0f, 1.0f, 0.0f}));
+  front = Vector3Normalize(Vector3Multiply(forward, (Vector3){1.f, 0.f, 1.f}));
 
   Vector3 moveDir = Vector3Add(
-      Vector3Scale(forward, input_forward),
+      Vector3Scale(front, input_forward),
       Vector3Scale(right, input_side)
       );
 
@@ -40,8 +39,6 @@ void Player::Update(float deltaTime){
   {
     moveDir = Vector3Normalize(moveDir);
   }
-
-  moveDir = Vector3Multiply(moveDir, plane);
 
   moveDir = Vector3Scale(moveDir, speed * deltaTime);
   position = Vector3Add(position, moveDir);

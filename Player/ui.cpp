@@ -8,6 +8,7 @@ void  Player::LoadUI(){
   Image phoneimg = LoadImage("Assets/Pictures/phone.png");
   ImageResize(&phoneimg, phone_width, phone_height);
   phone = LoadTextureFromImage(phoneimg);
+  UnloadImage(phoneimg);
   phone_canvas = (Rectangle){0, 0, phone_width, phone_height};
 
   //Load the gun
@@ -21,8 +22,16 @@ void  Player::DrawUI(){
 
 void  Player::Draw3DUI(){
   DrawModelEx(
-      gun ,
-      Vector3Add(position, Vector3Add((Vector3){0.f, 0.f, 0.f}, right)),(Vector3){0.f, 1.f, 0.f}, lookRotation.x, (Vector3){0.5f, 0.5f, 0.5f}, WHITE
+      gun,
+      Vector3Add(first_person_camera.position,
+          //(Vector3){0.f, -1.f, 0.f},
+          Vector3Add(
+            Vector3Scale(right, 0.6f),
+            Vector3Scale(forward, 1.1f))),
+      (Vector3){0.f, 1.f, 0.f}, 
+      lookRotation.x, 
+      (Vector3){0.5f, 0.5f, 0.5f}, 
+      WHITE
     );
 }
 

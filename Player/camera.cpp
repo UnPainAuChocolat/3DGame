@@ -10,10 +10,10 @@ void  Player::CameraUpdate()
   lookRotation.x -= mouseDelta.x * sensibility;
   lookRotation.y -= mouseDelta.y * sensibility;
 
-  if (lookRotation.y > 89.0f)
-    lookRotation.y = 89.0f;
-  if (lookRotation.y < -89.0f)
-    lookRotation.y = -89.0f;
+  if (lookRotation.y > 80.0f)
+    lookRotation.y = 80.0f;
+  if (lookRotation.y < -80.0f)
+    lookRotation.y = -80.0f;
 
   forward = {0.0f, 0.0f, 1.0f};
 
