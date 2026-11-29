@@ -8,6 +8,7 @@ SRC=	main.cpp\
 			game.cpp\
 			Player/player.cpp\
 			Player/camera.cpp\
+			Player/ui.cpp\
 			Level/world.cpp
 
 FLAG= -Wall -Wextra -Werror

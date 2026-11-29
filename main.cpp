@@ -1,4 +1,5 @@
 #include "game.hpp"
+#include "Player/player.hpp"
 
 int main(){
   int WinWidth = 800;
@@ -12,6 +13,7 @@ int main(){
   game.Initialize();
   world.Load();
   Player player((Vector3){0.f, 0.f, 0.f}, 0.04f, 45.f);
+  player.Load();
 
   SetTargetFPS(60);
   while (!WindowShouldClose()){
@@ -20,11 +22,14 @@ int main(){
       BeginMode3D(player.first_person_camera);
         player.Update(deltaTime);
         game.Draw();
+        player.Draw3DUI();
         world.Draw();
       EndMode3D();
+      player.Draw();
     EndDrawing();
   }
   EnableCursor();
   world.Unload();
+  player.Unload();
   CloseWindow();
 }

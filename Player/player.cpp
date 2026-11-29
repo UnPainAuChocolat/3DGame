@@ -13,6 +13,9 @@ Player::Player(Vector3 base_position, float base_sensibility, float base_fov){
   first_person_camera.up = (Vector3){0.0f, 1.0f, 0.0f};
   first_person_camera.fovy = 45.0f;
   first_person_camera.projection = CAMERA_PERSPECTIVE;
+  lookRotation = (Vector2){0.0f, 0.0f};
+
+  //UI Update
 }
 
 void Player::Update(float deltaTime){
@@ -44,4 +47,21 @@ void Player::Update(float deltaTime){
   position = Vector3Add(position, moveDir);
 
   CameraUpdate();
+  HandleUI();
+}
+
+void  Player::Load()
+{
+  LoadUI();
+}
+
+void  Player::Draw()
+{
+  DrawUI();
+}
+
+void  Player::Unload()
+{
+  UnloadTexture(phone);
+  UnloadModel(gun);
 }

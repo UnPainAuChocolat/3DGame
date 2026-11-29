@@ -3,12 +3,14 @@
 
 #include "raylib.h"
 #include "raymath.h"
+#include "../game.hpp"
 #include <cstdio>
 
 //Player class
 class Player{
   public:
     Camera    first_person_camera;
+    Vector3   right;
     Vector3   position;
     Vector3   forward;
     float     sensibility;
@@ -21,13 +23,29 @@ class Player{
     //Camera Handler
     void  CameraUpdate();
 
-  private:
-    Vector3 right;
-    float   delta_time;
-    float   input_side;
-    float   input_forward;
+    //Load and Draw
+    void  Load();
+    void  Draw();
+    void  Unload();
+    void  Draw3DUI();
 
+  private:
+    Vector2   lookRotation;
+    Texture   phone;
+    Rectangle phone_canvas;
+    Model     gun;
+    float     delta_time;
+    float     input_side;
+    float     input_forward;
+    float     phone_pos;
+
+    //Camera effects
     void  HandleCameraTilting();
+
+    //UI
+    void  DrawUI();
+    void  LoadUI();
+    void  HandleUI();
 };
 
 
