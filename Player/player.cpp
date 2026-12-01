@@ -28,6 +28,7 @@ void Player::Update(float deltaTime){
   if (IsKeyDown(KEY_D)) input_side += 1.0f;
 
   right = Vector3Normalize(Vector3CrossProduct(forward, (Vector3){0.0f, 1.0f, 0.0f}));
+  head = Vector3Normalize(Vector3CrossProduct(right, forward));
   front = Vector3Normalize(Vector3Multiply(forward, (Vector3){1.f, 0.f, 1.f}));
 
   Vector3 moveDir = Vector3Add(
@@ -54,7 +55,7 @@ void  Player::Load()
 
 void  Player::Draw()
 {
-  DrawUI();
+  Draw2DUI();
 }
 
 void  Player::Unload()

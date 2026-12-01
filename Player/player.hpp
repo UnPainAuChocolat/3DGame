@@ -32,6 +32,7 @@ class Player{
   private:
     Vector2   lookRotation;
     Vector3   front;
+    Vector3   head;
     Texture   phone;
     Rectangle phone_canvas;
     Model     gun;
@@ -44,7 +45,7 @@ class Player{
     void  HandleCameraTilting();
 
     //UI
-    void  DrawUI();
+    void  Draw2DUI();
     void  LoadUI();
     void  HandleUI();
 };

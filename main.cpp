@@ -20,9 +20,9 @@ int main(){
     float deltaTime = GetFrameTime();
     BeginDrawing();
       BeginMode3D(player.first_person_camera);
-        player.Update(deltaTime);
         game.Draw();
         player.Draw3DUI();
+        player.Update(deltaTime);
         world.Draw();
       EndMode3D();
       player.Draw();
