@@ -4,18 +4,19 @@
 #include "raylib.h"
 #include "raymath.h"
 #include "../game.hpp"
+#include "Equipement/equipement.hpp"
 #include <cstdio>
 
 //Player class
 class Player{
   public:
-    Camera    first_person_camera;
-    Vector3   right;
-    Vector3   position;
-    Vector3   forward;
-    float     sensibility;
-    float     speed;
-    float     fov;
+    Camera      first_person_camera;
+    Vector3     right;
+    Vector3     position;
+    Vector3     forward;
+    float       sensibility;
+    float       speed;
+    float       fov;
 
     void  Update(float deltaTime);
     Player(Vector3 position, float sensibility, float fov);
@@ -36,6 +37,7 @@ class Player{
     Texture   phone;
     Rectangle phone_canvas;
     Model     gun;
+    Ray       raycast;
     float     delta_time;
     float     input_side;
     float     input_forward;
@@ -48,6 +50,10 @@ class Player{
     void  Draw2DUI();
     void  LoadUI();
     void  HandleUI();
+
+    //Equipement
+    void  handleEquipement();
+    void  shoot();
 };
 
 

@@ -27,6 +27,8 @@ void Player::Update(float deltaTime){
   if (IsKeyDown(KEY_A)) input_side -= 1.0f;
   if (IsKeyDown(KEY_D)) input_side += 1.0f;
 
+  if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) shoot();
+
   right = Vector3Normalize(Vector3CrossProduct(forward, (Vector3){0.0f, 1.0f, 0.0f}));
   head = Vector3Normalize(Vector3CrossProduct(right, forward));
   front = Vector3Normalize(Vector3Multiply(forward, (Vector3){1.f, 0.f, 1.f}));
@@ -44,6 +46,7 @@ void Player::Update(float deltaTime){
   moveDir = Vector3Scale(moveDir, speed * deltaTime);
   position = Vector3Add(position, moveDir);
 
+  handleEquipement();
   CameraUpdate();
   HandleUI();
 }
